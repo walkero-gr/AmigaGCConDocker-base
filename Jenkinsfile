@@ -126,141 +126,141 @@ pipeline {
 				}
 			}
 		}
-		stage('ppc-amigaos-gcc11') {
-			when {
-				allOf {
-					buildingTag()
-					tag pattern: "os4-.*", comparator: "REGEXP"
-				}
-			}
-			environment {
-				TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
-			}
-			stages {
-				stage('build-images') {
-					matrix {
-						axes {
-							axis {
-								name 'ARCH'
-								values 'amd64', 'arm64'
-							}
-						}
-						agent { label "agent-${ARCH}" }
-						stages {
-							stage('build-and-push') {
-								steps {
-									script {
-										buildAndPush_ppc('os4', '11', ARCH)
-									}
-								}
-							}
-						}
-					}
-				}
-				stage('create-manifests') {
-					stages {
-						stage('create-and-push') {
-							agent { label "agent-amd64" }
-							steps {
-								script {
-									createAndPushManifests('os4',['11'])
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		stage('ppc-amigaos-gcc8') {
-			when {
-				allOf {
-					buildingTag()
-					tag pattern: "os4-.*", comparator: "REGEXP"
-				}
-			}
-			environment {
-				TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
-			}
-			stages {
-				stage('build-images') {
-					matrix {
-						axes {
-							axis {
-								name 'ARCH'
-								values 'amd64', 'arm64'
-							}
-						}
-						agent { label "agent-${ARCH}" }
-						stages {
-							stage('build-and-push') {
-								steps {
-									script {
-										buildAndPush_ppc('os4', '8', ARCH)
-									}
-								}
-							}
-						}
-					}
-				}
-				stage('create-manifests') {
-					stages {
-						stage('create-and-push') {
-							agent { label "agent-amd64" }
-							steps {
-								script {
-									createAndPushManifests('os4',['8'])
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		stage('ppc-amigaos-gcc6') {
-			when {
-				allOf {
-					buildingTag()
-					tag pattern: "os4-.*", comparator: "REGEXP"
-				}
-			}
-			environment {
-				TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
-			}
-			stages {
-				stage('build-images') {
-					matrix {
-						axes {
-							axis {
-								name 'ARCH'
-								values 'amd64', 'arm64'
-							}
-						}
-						agent { label "agent-${ARCH}" }
-						stages {
-							stage('build-and-push') {
-								steps {
-									script {
-										buildAndPush_ppc('os4', '6', ARCH)
-									}
-								}
-							}
-						}
-					}
-				}
-				stage('create-manifests') {
-					stages {
-						stage('create-and-push') {
-							agent { label "agent-amd64" }
-							steps {
-								script {
-									createAndPushManifests('os4',['6'])
-								}
-							}
-						}
-					}
-				}
-			}
-		}
+		// stage('ppc-amigaos-gcc11') {
+		// 	when {
+		// 		allOf {
+		// 			buildingTag()
+		// 			tag pattern: "os4-.*", comparator: "REGEXP"
+		// 		}
+		// 	}
+		// 	environment {
+		// 		TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
+		// 	}
+		// 	stages {
+		// 		stage('build-images') {
+		// 			matrix {
+		// 				axes {
+		// 					axis {
+		// 						name 'ARCH'
+		// 						values 'amd64', 'arm64'
+		// 					}
+		// 				}
+		// 				agent { label "agent-${ARCH}" }
+		// 				stages {
+		// 					stage('build-and-push') {
+		// 						steps {
+		// 							script {
+		// 								buildAndPush_ppc('os4', '11', ARCH)
+		// 							}
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 		stage('create-manifests') {
+		// 			stages {
+		// 				stage('create-and-push') {
+		// 					agent { label "agent-amd64" }
+		// 					steps {
+		// 						script {
+		// 							createAndPushManifests('os4',['11'])
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
+		// stage('ppc-amigaos-gcc8') {
+		// 	when {
+		// 		allOf {
+		// 			buildingTag()
+		// 			tag pattern: "os4-.*", comparator: "REGEXP"
+		// 		}
+		// 	}
+		// 	environment {
+		// 		TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
+		// 	}
+		// 	stages {
+		// 		stage('build-images') {
+		// 			matrix {
+		// 				axes {
+		// 					axis {
+		// 						name 'ARCH'
+		// 						values 'amd64', 'arm64'
+		// 					}
+		// 				}
+		// 				agent { label "agent-${ARCH}" }
+		// 				stages {
+		// 					stage('build-and-push') {
+		// 						steps {
+		// 							script {
+		// 								buildAndPush_ppc('os4', '8', ARCH)
+		// 							}
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 		stage('create-manifests') {
+		// 			stages {
+		// 				stage('create-and-push') {
+		// 					agent { label "agent-amd64" }
+		// 					steps {
+		// 						script {
+		// 							createAndPushManifests('os4',['8'])
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
+		// stage('ppc-amigaos-gcc6') {
+		// 	when {
+		// 		allOf {
+		// 			buildingTag()
+		// 			tag pattern: "os4-.*", comparator: "REGEXP"
+		// 		}
+		// 	}
+		// 	environment {
+		// 		TAG_VERSION = "${TAG_NAME.replace('os4-', '')}"
+		// 	}
+		// 	stages {
+		// 		stage('build-images') {
+		// 			matrix {
+		// 				axes {
+		// 					axis {
+		// 						name 'ARCH'
+		// 						values 'amd64', 'arm64'
+		// 					}
+		// 				}
+		// 				agent { label "agent-${ARCH}" }
+		// 				stages {
+		// 					stage('build-and-push') {
+		// 						steps {
+		// 							script {
+		// 								buildAndPush_ppc('os4', '6', ARCH)
+		// 							}
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 		stage('create-manifests') {
+		// 			stages {
+		// 				stage('create-and-push') {
+		// 					agent { label "agent-amd64" }
+		// 					steps {
+		// 						script {
+		// 							createAndPushManifests('os4',['6'])
+		// 						}
+		// 					}
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
 		stage('ppc-morphos') {
 			when {
 				allOf {
