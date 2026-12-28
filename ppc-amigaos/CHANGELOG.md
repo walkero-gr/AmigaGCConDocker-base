@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.9.3] - 2026-12-28
+
+### Fixed
+
+- Fixes in GCC 13 & 15
+
 ## [1.9.2] - 2026-10-17
 
 ### Fixed
